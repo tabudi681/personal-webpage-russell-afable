@@ -1,0 +1,183 @@
+/* Basic styles for the to-do list application */
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.input-container {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 16px;
+}
+
+#addTaskBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#addTaskBtn:hover {
+    background-color: #218838;
+}
+
+#progress {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.task-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: white;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease-in-out;
+}
+
+.task-item:hover {
+    transform: scale(1.02);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Wrapper for task content (checkbox and text/edit input) */
+.task-content {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    min-width: 0; /* Prevents overflow */
+}
+
+.task-content input[type="checkbox"] {
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.task-text {
+    word-break: break-word;
+    display: inline;
+}
+
+.edit-input {
+    border: 1px solid #ccc;
+    padding: 4px;
+    font-size: 16px;
+    width: 250px; /* Fixed width for about 4 characters */
+    max-width: 250px; /* Ensure it doesn't grow beyond this */
+    box-sizing: border-box;
+    display: none;
+    overflow-x: auto; /* Allows scrolling if text exceeds width */
+}
+
+/* Button container to keep buttons on the right */
+.task-buttons {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Prevents buttons from shrinking */
+}
+
+.task-item button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background-color: #007bff;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.delete-notification {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: -30px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+.delete-notification.show {
+    display: block;
+}
+
+.delete-notification button {
+    margin: 0 5px;
+    padding: 2px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.yes-btn:hover {
+    background-color: #218838;
+}
+
+.no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.no-btn:hover {
+    background-color: #c82333;
+}
+
+/* Animations */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}

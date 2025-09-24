@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login & Calculator</title>
+    <link rel="stylesheet" href="logincalcu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Smash Calculator</h2>
+        <p class="tagline">Calculate with Confidence, Smash the Numbers!</p>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <i class="fas fa-envelope input-icon"></i>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <i id="togglePassword" class="fas fa-eye input-icon toggle-password"></i>
+            </div>
+            <div class="remember">
+                <div class="remember-checkbox">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="forgot">Forgot Password?</a>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <p id="loginMessage"></p>
+            <div class="social-divider">
+                <span>or</span>
+            </div>
+            <div class="social-login">
+                <button type="button" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+                <button type="button" class="social-btn google"><i class="fab fa-google"></i> Google</button>
+                <button type="button" class="social-btn apple"><i class="fab fa-apple"></i> Apple</button>
+            </div>
+            <div class="auth-buttons">
+                <button id="signInBtn" class="sign-btn active">Sign in</button>
+                <button id="signUpBtn" class="sign-btn">Sign Up</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="calculator" class="calculator-container" style="display: none;">
+        <h2>Smash Calcudiator</h2>
+        <input type="text" id="display" placeholder="Enter number" readonly>
+        <div class="calculator-buttons">
+            <button onclick="appendNumber('7')" class="orange-btn">7</button>
+            <button onclick="appendNumber('8')" class="orange-btn">8</button>
+            <button onclick="appendNumber('9')" class="orange-btn">9</button>
+            <button class="operator orange-btn" onclick="calculate('/')">/</button>
+            <button onclick="appendNumber('4')" class="orange-btn">4</button>
+            <button onclick="appendNumber('5')" class="orange-btn">5</button>
+            <button onclick="appendNumber('6')" class="orange-btn">6</button>
+            <button class="operator orange-btn" onclick="calculate('*')">*</button>
+            <button onclick="appendNumber('1')" class="orange-btn">1</button>
+            <button onclick="appendNumber('2')" class="orange-btn">2</button>
+            <button onclick="appendNumber('3')" class="orange-btn">3</button>
+            <button class="operator orange-btn" onclick="calculate('-')">-</button>
+            <button onclick="appendNumber('0')" class="orange-btn">0</button>
+            <button onclick="appendNumber('.')" class="orange-btn">.</button>
+            <button class="clear orange-btn" onclick="clearDisplay()">C</button>
+            <button class="delete orange-btn" onclick="deleteLastDigit()">Del</button>
+            <button class="operator orange-btn" onclick="calculate('+')">+</button>
+            <button class="equals orange-btn" onclick="calculateResult()">=</button>
+        </div>
+        <button id="logoutBtn" class="orange-btn logout-btn">
+            <i class="fas fa-sign-out-alt" style="margin-right:6px;"></i>Logout
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const signInBtn = document.getElementById('signInBtn');
+            const signUpBtn = document.getElementById('signUpBtn');
+            const loginContainer = document.querySelector('.login-container');
+            const calculatorContainer = document.getElementById('calculator');
+            const loginMessage = document.getElementById('loginMessage');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+
+            // --- Interactive Sign-in/Sign-up Buttons ---
+            signInBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                signInBtn.classList.add('active');
+                signUpBtn.classList.remove('active');
+            });
+
+            signUpBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                signUpBtn.classList.add('active');
+                signInBtn.classList.remove('active');
+            });
+
+            // --- Password Visibility Toggle ---
+            togglePassword.addEventListener('click', () => {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                togglePassword.classList.toggle('fa-eye', isPassword);
+                togglePassword.classList.toggle('fa-eye-slash', !isPassword);
+            });
+
+            // --- Social Login Buttons ---
+            const facebookBtn = document.querySelector('.social-btn.facebook');
+            const googleBtn = document.querySelector('.social-btn.google');
+            const appleBtn = document.querySelector('.social-btn.apple');
+
+            function handleSocialLogin(provider) {
+                loginMessage.textContent = `Logged in with ${provider}!`;
+                loginMessage.style.color = '#1976D2';
+                setTimeout(() => {
+                    loginContainer.style.display = 'none';
+                    calculatorContainer.style.display = 'flex';
+                }, 1000);
+            }
+
+            facebookBtn.addEventListener('click', () => handleSocialLogin('Facebook'));
+            googleBtn.addEventListener('click', () => handleSocialLogin('Google'));
+            appleBtn.addEventListener('click', () => handleSocialLogin('Apple'));
+
+            // --- Form Submission Logic ---
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = emailInput.value;
+                const password = passwordInput.value;
+
+                // Email validation for @yahoo.com or @gmail.com
+                if (!email.endsWith('@yahoo.com') && !email.endsWith('@gmail.com')) {
+                    loginMessage.textContent = 'Email must be from @yahoo.com or @gmail.com.';
+                    loginMessage.style.color = '#D32F2F';
+                    return;
+                }
+
+                if (password.length < 8) {
+                    loginMessage.textContent = 'Password must be at least 8 characters.';
+                    loginMessage.style.color = '#D32F2F';
+                    return;
+                }
+
+                loginMessage.textContent = 'Login successful!';
+                loginMessage.style.color = '#1976D2';
+                
+                setTimeout(() => {
+                    loginContainer.style.display = 'none';
+                    calculatorContainer.style.display = 'flex';
+                }, 1000);
+            });
+
+            // --- Calculator Functionality ---
+            let currentInput = '';
+            let firstNumber = null;
+            let operator = null;
+            const display = document.getElementById('display');
+
+            window.appendNumber = function(number) {
+                if (number === '.' && currentInput.includes('.')) return; // Prevent multiple decimal points
+                currentInput += number;
+                display.value = currentInput;
+                display.classList.remove('operator-active');
+            };
+
+            window.clearDisplay = function() {
+                currentInput = '';
+                firstNumber = null;
+                operator = null;
+                display.value = '';
+                display.classList.remove('operator-active');
+            };
+
+            window.deleteLastDigit = function() {
+                if (operator === null || currentInput !== '') {
+                    currentInput = currentInput.slice(0, -1);
+                    display.value = currentInput || '';
+                    display.classList.remove('operator-active');
+                }
+            };
+
+            window.calculate = function(op) {
+                if (currentInput === '') return;
+                firstNumber = parseFloat(currentInput);
+                operator = op;
+                currentInput = '';
+                display.value = op;
+                display.classList.add('operator-active');
+            };
+
+            window.calculateResult = function() {
+                if (firstNumber === null || operator === null || currentInput === '') {
+                    display.value = 'Error';
+                    display.classList.add('operator-active');
+                    return;
+                }
+                const secondNumber = parseFloat(currentInput);
+                let res;
+                if (isNaN(firstNumber) || isNaN(secondNumber)) {
+                    display.value = 'Invalid';
+                    display.classList.add('operator-active');
+                    return;
+                }
+
+                switch(operator) {
+                    case '+': res = firstNumber + secondNumber; break;
+                    case '-': res = firstNumber - secondNumber; break;
+                    case '*': res = firstNumber * secondNumber; break;
+                    case '/': 
+                        if (secondNumber === 0) {
+                            display.value = 'Infinity';
+                            display.classList.add('operator-active');
+                            currentInput = '';
+                            firstNumber = null;
+                            operator = null;
+                            return;
+                        }
+                        res = firstNumber / secondNumber; 
+                        break;
+                    default: res = 'Invalid'; break;
+                }
+                currentInput = res.toString();
+                firstNumber = null;
+                operator = null;
+                display.value = currentInput;
+                display.classList.remove('operator-active');
+            };
+
+            // --- Logout Button ---
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn.addEventListener('click', () => {
+                document.getElementById('calculator').style.display = 'none';
+                document.querySelector('.login-container').style.display = 'flex';
+                // Optionally clear calculator state
+                window.clearDisplay();
+            });
+        });
+    </script>
+</body>
+</html>
